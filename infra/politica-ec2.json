@@ -5,7 +5,7 @@
       "Sid": "AdjuntosYReleases",
       "Effect": "Allow",
       "Action": ["s3:GetObject", "s3:PutObject", "s3:DeleteObject"],
-      "Resource": "arn:aws:s3:::BUCKET-ADJUNTOS/*"
+      "Resource": "arn:aws:s3:::studybuddy-adjuntos-099021515119/*"
     },
     {
       "Sid": "Secretos",

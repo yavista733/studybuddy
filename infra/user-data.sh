@@ -1,11 +1,11 @@
 #!/bin/bash
 # Script de arranque de la plantilla de lanzamiento (Amazon Linux 2023).
-# Reemplazar BUCKET-ADJUNTOS, ENDPOINT-RDS y DOMINIO-CLOUDFRONT antes de pegarlo.
+# Reemplazar DOMINIO-CLOUDFRONT antes de pegarlo (fase 6).
 set -euo pipefail
 
 dnf install -y java-21-amazon-corretto-headless
 mkdir -p /opt/studybuddy
-aws s3 cp s3://BUCKET-ADJUNTOS/releases/studybuddy.jar /opt/studybuddy/app.jar
+aws s3 cp s3://studybuddy-adjuntos-099021515119/releases/studybuddy.jar /opt/studybuddy/app.jar
 
 # ID de la instancia y zona desde el servicio de metadatos (IMDSv2).
 # El backend los devuelve en la cabecera X-Instancia y en /api/estado.
@@ -21,13 +21,13 @@ COD_DOC=$(aws ssm get-parameter --name /studybuddy/codigo-docente --with-decrypt
   --query Parameter.Value --output text --region us-east-2)
 
 cat > /etc/studybuddy.env <<EOT
-DB_URL=jdbc:mysql://ENDPOINT-RDS:3306/studybuddy
+DB_URL=jdbc:mysql://studybuddy-db.cbooi6q82aim.us-east-2.rds.amazonaws.com:3306/studybuddy
 DB_USER=admin
 DB_PASSWORD=$DB_PASS
 JWT_SECRET=$JWT
 CODIGO_DOCENTE=$COD_DOC
 ALMACENAMIENTO=s3
-S3_BUCKET=BUCKET-ADJUNTOS
+S3_BUCKET=studybuddy-adjuntos-099021515119
 AWS_REGION=us-east-2
 CORS_ORIGIN=https://DOMINIO-CLOUDFRONT
 DATOS_DEMO=true
