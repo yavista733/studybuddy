@@ -1,6 +1,6 @@
 #!/bin/bash
 # Script de arranque de la plantilla de lanzamiento (Amazon Linux 2023).
-# Reemplazar DOMINIO-CLOUDFRONT antes de pegarlo (fase 6).
+# Valores reales de la cuenta 099021515119 (us-east-2).
 set -euo pipefail
 
 dnf install -y java-21-amazon-corretto-headless
@@ -29,7 +29,7 @@ CODIGO_DOCENTE=$COD_DOC
 ALMACENAMIENTO=s3
 S3_BUCKET=studybuddy-adjuntos-099021515119
 AWS_REGION=us-east-2
-CORS_ORIGIN=https://DOMINIO-CLOUDFRONT
+CORS_ORIGIN=https://d1d38l7vaimwfh.cloudfront.net
 DATOS_DEMO=true
 INSTANCIA_ID=$INSTANCIA_ID
 ZONA=$ZONA
