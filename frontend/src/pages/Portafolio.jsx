@@ -22,7 +22,7 @@ export default function Portafolio() {
         <h1>{datos.nombre}</h1>
         <p className="nota">{datos.rol === 'DOCENTE' ? 'Docente' : 'Alumno'}{datos.carrera && ` · ${datos.carrera}`}</p>
         {datos.bio && <p>{datos.bio}</p>}
-        <p className="cifra"><strong>{datos.respuestasValidadas}</strong> respuestas validadas</p>
+        <p className="cifra"><strong>{datos.respuestasValidadas}</strong> {datos.respuestasValidadas === 1 ? 'respuesta validada' : 'respuestas validadas'}</p>
         <button className="boton-secundario" onClick={() => navigator.clipboard?.writeText(window.location.href)}>Copiar enlace</button>
       </div>
       {datos.grupos.length === 0 && <p className="vacio">Todavía no hay respuestas validadas.</p>}
