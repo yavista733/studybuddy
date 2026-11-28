@@ -1,0 +1,39 @@
+spring:
+  application:
+    name: studybuddy
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3307/studybuddy}
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:root}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        default_batch_fetch_size: 50
+  flyway:
+    enabled: true
+  web:
+    locale: es
+    locale-resolver: fixed
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+app:
+  jwt-secret: ${JWT_SECRET:clave-local-de-desarrollo-de-32-caracteres-o-mas}
+  jwt-horas: 8
+  cors-origin: ${CORS_ORIGIN:http://localhost:5173}
+  almacenamiento: ${ALMACENAMIENTO:local}
+  s3-bucket: ${S3_BUCKET:}
+  carpeta-local: ${CARPETA_LOCAL:uploads}
+  codigo-docente: ${CODIGO_DOCENTE:DOCENTE2026}
+  datos-demo: ${DATOS_DEMO:false}
