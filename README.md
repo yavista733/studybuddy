@@ -95,6 +95,6 @@ La colección `infra/StudyBuddy.postman_collection.json` tiene todos los endpoin
 
 ## Arquitectura en AWS
 
-CloudFront sirve el frontend desde S3 y reenvía `/api/*` al Application Load Balancer. El balanceador reparte entre 1 y 3 instancias EC2 t3.small de un grupo de Auto Scaling que escala al 70 % de CPU. La base es RDS MySQL 8.4 en subred privada. Los adjuntos y el `.jar` viven en un bucket privado de S3. Las contraseñas salen de Parameter Store. Región us-east-1, sin NAT Gateway.
+CloudFront sirve el frontend desde S3 y reenvía `/api/*` al Application Load Balancer. El balanceador reparte entre 1 y 3 instancias EC2 t3.small de un grupo de Auto Scaling que escala al 70 % de CPU. La base es RDS MySQL 8.4 en subred privada. Los adjuntos y el `.jar` viven en un bucket privado de S3. Las contraseñas salen de Parameter Store. Región us-east-2, sin NAT Gateway.
 
 El paso a paso está en la guía de implementación del parcial (sección 11).

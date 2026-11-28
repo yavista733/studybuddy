@@ -11,7 +11,7 @@
       "Sid": "Secretos",
       "Effect": "Allow",
       "Action": "ssm:GetParameter",
-      "Resource": "arn:aws:ssm:us-east-1:*:parameter/studybuddy/*"
+      "Resource": "arn:aws:ssm:us-east-2:*:parameter/studybuddy/*"
     }
   ]
 }

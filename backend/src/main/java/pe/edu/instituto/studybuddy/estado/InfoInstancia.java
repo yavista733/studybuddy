@@ -43,7 +43,7 @@ public class InfoInstancia {
     public boolean enAws() { return enAws; }
     public Instant inicio() { return inicio; }
 
-    /** Valor de la cabecera X-Instancia, por ejemplo "i-0abc123 (us-east-1a)". */
+    /** Valor de la cabecera X-Instancia, por ejemplo "i-0abc123 (us-east-2a)". */
     public String etiqueta() {
         return zona == null ? instancia : instancia + " (" + zona + ")";
     }

@@ -14,11 +14,11 @@ INSTANCIA_ID=$(curl -s -H "X-aws-ec2-metadata-token: $IMDS" http://169.254.169.2
 ZONA=$(curl -s -H "X-aws-ec2-metadata-token: $IMDS" http://169.254.169.254/latest/meta-data/placement/availability-zone)
 
 DB_PASS=$(aws ssm get-parameter --name /studybuddy/db-password --with-decryption \
-  --query Parameter.Value --output text --region us-east-1)
+  --query Parameter.Value --output text --region us-east-2)
 JWT=$(aws ssm get-parameter --name /studybuddy/jwt-secret --with-decryption \
-  --query Parameter.Value --output text --region us-east-1)
+  --query Parameter.Value --output text --region us-east-2)
 COD_DOC=$(aws ssm get-parameter --name /studybuddy/codigo-docente --with-decryption \
-  --query Parameter.Value --output text --region us-east-1)
+  --query Parameter.Value --output text --region us-east-2)
 
 cat > /etc/studybuddy.env <<EOT
 DB_URL=jdbc:mysql://ENDPOINT-RDS:3306/studybuddy
@@ -28,7 +28,7 @@ JWT_SECRET=$JWT
 CODIGO_DOCENTE=$COD_DOC
 ALMACENAMIENTO=s3
 S3_BUCKET=BUCKET-ADJUNTOS
-AWS_REGION=us-east-1
+AWS_REGION=us-east-2
 CORS_ORIGIN=https://DOMINIO-CLOUDFRONT
 DATOS_DEMO=true
 INSTANCIA_ID=$INSTANCIA_ID
